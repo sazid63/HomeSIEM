@@ -1,0 +1,26 @@
+{
+  "kind": "synthetic-demo-only",
+  "site_name": "Demo site",
+  "zone": "demo.example",
+  "sensors": [
+    {
+      "name": "Example gateway",
+      "address": "192.0.2.1"
+    },
+    {
+      "name": "Example sensor",
+      "address": "192.0.2.20"
+    },
+    {
+      "name": "Example host",
+      "address": "192.0.2.42"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-01-01T12:00:00Z",
+      "severity": "low",
+      "summary": "Synthetic monitoring heartbeat"
+    }
+  ]
+}
