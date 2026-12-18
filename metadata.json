@@ -1,0 +1,6 @@
+{
+  "name": "HomeSIEM Defense Console",
+  "description": "Autonomous home network SIEM & SOC terminal dashboard with real-time threat intelligence, interactive network topology, and automated incident response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
