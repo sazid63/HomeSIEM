@@ -1,0 +1,18 @@
+services:
+  homesiem:
+    build: .
+    container_name: homesiem
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      HOMESIEM_INGEST_TOKEN: ${HOMESIEM_INGEST_TOKEN:-}
+      HOMESIEM_STATE_FILE: /app/.data/homesiem-state.json
+    volumes:
+      - homesiem_data:/app/.data
+
+volumes:
+  homesiem_data:
