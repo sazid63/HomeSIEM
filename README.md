@@ -1,61 +1,104 @@
-# HomeSIEM Defense Console
+<div align="center">
 
-An autonomous home-network Security Information & Event Management (SIEM) and SOC terminal dashboard, forked and upgraded from `sazid63/HomeSIEM`. Built for home-lab operators running OPNsense/pfSense, Pi-hole/AdGuard, Proxmox, Tailscale, Suricata, and Windows/Linux endpoints.
+# 🛡️ HomeSIEM · Autonomous Home Network Defense Shield
 
-## Key Capabilities
+[![SIEM Status](https://img.shields.io/badge/PERIMETER-SECURE-58ebc1?style=for-the-badge&logo=shield&logoColor=58ebc1)](https://github.com/sazid63/HomeSIEM)
+[![Sensors](https://img.shields.io/badge/SENSORS-5%2F5%20ONLINE-38bdf8?style=for-the-badge&logo=target&logoColor=38bdf8)](https://github.com/sazid63/HomeSIEM)
+[![Hardening Score](https://img.shields.io/badge/HARDENING-100%25-a78bfa?style=for-the-badge&logo=letsencrypt&logoColor=a78bfa)](https://github.com/sazid63/HomeSIEM)
+[![License](https://img.shields.io/badge/LICENSE-Apache%202.0-blue?style=for-the-badge)](https://github.com/sazid63/HomeSIEM)
 
-- **Posture-Reactive SOC Console**: Real-time `SECURE` / `WATCH` / `ALERT` posture shield, sensor pipeline health (`Sysmon64`, `WinDefend`, `Tailscale`, `npcap`, `Suricata`), 24h event histogram, and bandwidth heat strips.
-- **Orbital Network Spiderweb**: Interactive zone-aware network topology (`CORE`, `LAN/DMZ`, `VM/WAN`) with live protocol packet pulses and one-click host quarantine.
-- **Real-Time Threat Intelligence & MITRE ATT&CK Matrix**: Live IOC lookup (`IPv4`, `domain`, `SHA-256`, `CVE`) with public DNS & Shodan InternetDB enrichment, curated ThreatFox/AbuseIPDB/Spamhaus feeds, and tactic coverage visibility.
-- **Automated Incident Response (SOAR)**: Toggleable autonomous playbooks (SSH brute-force auto-block, DNS C2 sinkhole, lateral scanner VLAN isolation, SMB ransomware containment), immutable audit log with one-click rollback, and **multi-platform firewall rule export** (`OPNsense pfctl`, `Linux nftables`, `Pi-hole`, `Windows Firewall`).
-- **Home Network Hardening Audit**: Deterministic posture scoring that flags unrecognized LAN/DMZ devices, risky exposed ports (`23/Telnet`, `445/SMB`, `3389/RDP`), and disabled autonomous defenses with one-click remediation.
-- **Live Log Ingestion & Self-Hosted Persistence**: `POST /api/ingest` webhook for Linux, macOS, Raspberry Pi, Windows, and router syslog forwarders, persisted locally to `.data/homesiem-state.json`.
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=9,11,18,88,235,193&height=140&section=header&text=ULTIMATE%20HOME%20NETWORK%20SHIELD&fontSize=24&fontColor=58ebc1&fontFamily=JetBrains+Mono&animation=fadeIn&desc=Autonomous%20SOAR%20·%20OPNsense%20·%20Pi-hole%20·%20Proxmox%20·%20Tailscale%20·%20Suricata&descSize=13&descColor=94a3b8" />
+</p>
 
-## Quickstart (Clone & Run in 60 Seconds)
+</div>
 
+---
+
+> *"The ultimate open-source home network defense system. Transform your router, Proxmox hypervisor, Raspberry Pi, and personal computers into an impenetrable, self-defending fortress."*
+
+---
+
+## ⚡ Live Shield Telemetry & Threat Matrix
+
+```ascii
+ ╔═══════════════════════════════════════════════════════════════════════════════╗
+ ║  [████████████████████] POSTURE: SECURE (100% Hardened)                       ║
+ ║  Sysmon64: LIVE (17/s) · WinDefend: LIVE · Tailscale: LIVE · Suricata: ACTIVE ║
+ ╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## 🛡️ Core Defensive Pillars
+
+| Shield Module | Capabilities & Active Defenses |
+| :--- | :--- |
+| **🛡️ Posture-Reactive Shield** | Real-time `SECURE` / `WATCH` / `ALERT` threat calculation driven by unverified devices, active intrusion attempts, and sensor heartbeat. |
+| **🕸️ Orbital Network Spiderweb** | Zone-aware topology (`CORE`, `LAN`, `DMZ`, `VM`, `NET`) with live protocol packet pulses, risk scoring, and one-click host isolation. |
+| **📡 Active LAN Port Scanner** | Secure localhost & private RFC1918 port probes (`21/FTP`, `23/Telnet`, `445/SMB`, `3389/RDP`, `8006/Proxmox`) with instant vulnerability grading. |
+| **⚡ Autonomous SOAR Playbooks** | Zero-latency automated containment: SSH brute-force auto-block, DNS C2 sinkholing, lateral port-scan VLAN isolation, and ransomware arrest. |
+| **🌐 Multi-Platform Firewall Exporter** | Instantly export live blocklists and sinkholes to **OPNsense (`pfctl`)**, **Linux (`nftables`)**, **Pi-hole (`dnsmasq`)**, and **Windows Firewall**. |
+| **🤖 Gemini AI SOC Analyst** | Deep-dive incident root-cause triage, exposure assessment, MITRE ATT&CK mapping, and actionable hardening recommendations. |
+
+---
+
+## 🚀 60-Second Deployment
+
+### Option A: Local Node.js / Bun Dev Console
 ```bash
-git clone https://github.com/sazid63/HomeSIEM.git HomeSIEM
+git clone https://github.com/sazid63/HomeSIEM.git
 cd HomeSIEM
 cp .env.example .env
 npm install
 npm run dev
 ```
+*(Open `http://localhost:3000`)*
 
-Open `http://localhost:3000`.
-
-### Self-Hosted Docker Deployment
-
+### Option B: Self-Hosted Docker Fortress
 ```bash
-# Optional: generate a shared secret for remote log collectors
+git clone https://github.com/sazid63/HomeSIEM.git
+cd HomeSIEM
+# Optional: generate an authenticated token for your LAN log collectors
 echo "HOMESIEM_INGEST_TOKEN=$(openssl rand -hex 32)" > .env
-# Optional: add GEMINI_API_KEY=<your-key> to .env for AI incident triage
 docker compose up -d --build
 ```
 
-## Connecting Your Home Network & Devices
+---
 
-1. **Optional Environment Variables (`.env`)**:
-   - `HOMESIEM_INGEST_TOKEN`: Any random secret you generate (e.g. `openssl rand -hex 32`) to protect `POST /api/ingest` on your LAN. Leave unset for local testing.
-   - `HOMESIEM_STATE_FILE`: Local JSON persistence path (defaults automatically to `.data/homesiem-state.json`).
-   - `GEMINI_API_KEY`: Optional Gemini API key for AI incident triage in the Event Drawer.
-2. **Stream Linux / Proxmox / Raspberry Pi Telemetry**:
+## 📡 Connecting Your Home Devices & Routers
+
+1. **Stream Linux / Proxmox / Raspberry Pi Logs**:
    ```bash
    chmod +x collectors/homesiem-agent.sh
    HOMESIEM_URL="http://<homesiem-host>:3000" HOMESIEM_TOKEN="<token>" ./collectors/homesiem-agent.sh
    ```
-3. **Stream Windows Security / Defender Events**:
+2. **Stream Windows 10/11 Security & Defender Events**:
    ```powershell
    $env:HOMESIEM_URL="http://<homesiem-host>:3000"
    $env:HOMESIEM_TOKEN="<token>"
    .\collectors\homesiem-windows.ps1
    ```
-4. **Enforce Blocked IPs & Domains on Your Router / DNS**:
-   Open **Playbooks -> Firewall Rule Export** in the HomeSIEM UI to copy or download live rulesets for **OPNsense (`pfctl`)**, **Linux (`nftables`)**, **Pi-hole**, or **Windows Defender Firewall**.
+3. **Enforce Firewall Rules**:
+   Navigate to **Playbooks -> Firewall & DNS Blocklist Exporter** in the console to copy or download ready-to-run router packets filters.
 
-## Running Tests & Verification
+---
+
+## 🧪 Testing & Verification
 
 ```bash
+# Run unit tests (hardening audit, port risk assessment, SOAR playbooks)
 npx --yes tsx --test src/engine/siemEngine.test.ts
+
+# Type-check and build production bundle
 npm run lint
 npm run build
 ```
+
+---
+
+<div align="center">
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=88,235,193,9,11,18&height=80&section=footer&text=STAY%20SECURE%20·%20DEFEND%20YOUR%20HOME%20LAB&fontSize=14&fontColor=58ebc1&fontFamily=JetBrains+Mono" />
+</p>
+</div>
