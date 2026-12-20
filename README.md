@@ -102,3 +102,7 @@ npm run build
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=88,235,193,9,11,18&height=80&section=footer&text=STAY%20SECURE%20·%20DEFEND%20YOUR%20HOME%20LAB&fontSize=14&fontColor=58ebc1&fontFamily=JetBrains+Mono" />
 </p>
 </div>
+
+## Related defensive lab
+
+[Honeypot](https://github.com/sazid63/Honeypot) is a separate Rust sensor for observing connections to decoy services. Its [threat model](https://github.com/sazid63/Honeypot/blob/105608891007d8200af3b072e517f64e70317f8b/docs/THREAT-MODEL.md) spells out what it does and does not protect.
